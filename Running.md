@@ -14,33 +14,58 @@ Install Ubuntu (tested on Ubuntu 24.04)  if you haven't done so. Then:
    git clone --recurse-submodules https://github.com/DiogoSaraiva/blossom-lasige-research
    ```
 
-3. Install Python 3.11 (with pyenv for instance) and create a virtualenv
+3. Install Python 3.11 (with pyenv for instance) and create a virtualenv:
 
    ```bash
    curl https://pyenv.run | bash
-   source ~\.bahsrc
+   echo 'export PATH="$HOME/.pyenv/bin:$PATH"' >> ~/.bashrc
+   echo 'eval "$(pyenv init -)"' >> ~/.bashrc
+   echo 'eval "$(pyenv virtualenv-init -)"' >> ~/.bashrc
+   source ~/.bashrc
    pyenv install 3.11
    pyenv virtualenv 3.11 blossom
    cd blossom-lasige-research
    pyenv local blossom
+   pyenv activate blossom
    ```
 
-4. ###### Run the _whole thing_
+4. Install dependencies:
 
-   ```bash
-   python start.py
    ```
-
-
+   pip install -r requirements.txt
+   ```
 
 
 ## Preparing Hardware
 
-1. Connect  **7.5V**  / 5 A power supply to servos power input
+1. Connect  **7.5V**  / 5A power supply to servos power input and **make sure they are well connected.**
 
-2. Connect USB2AX USB module to a available USB port on you computer.
+2. Connect each of the USB2AX USB modules to a available USB port on you computer.
 
-   
+3. Give yourself permissions on the USB TTY ports:
+
+   ```bash
+   sudo chmod 777 /dev/ttyACM*
+   ```
+
+   (alternatively you can run `**sudo usermod -aG dialout $USER**`, and restart your session to avoid writing the above every time you plug in your USB adapter)
+
+
+
+## Run the program
+
+1. Activate your virtual environment each log in:
+
+   ```
+   cd blossom-lasige-research
+   pyenv activate blossom
+   ```
+
+2.  **Run the whole thing** 
+
+   ```
+   python start.py
+   ```
 
 ## Settings things up
 
@@ -56,7 +81,7 @@ Install Ubuntu (tested on Ubuntu 24.04)  if you haven't done so. Then:
 
 - Hardware
 
-  Choose what device is your blossom
+  Choose what device is each of your blossoms
 
 - Host 
 
