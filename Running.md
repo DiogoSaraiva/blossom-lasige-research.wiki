@@ -14,7 +14,13 @@ Install Ubuntu (tested on Ubuntu 24.04)  if you haven't done so. Then:
    git clone --recurse-submodules https://github.com/DiogoSaraiva/blossom-lasige-research
    ```
 
-3. Install Python 3.11 (with pyenv for instance) and create a virtualenv
+3. Install system requirements:
+
+   ```
+   sudo bash install_reqs.sh
+   ```
+   
+4. Install Python 3.11 (with pyenv for instance) and create a virtualenv
 
    ```bash
    curl https://pyenv.run | bash
@@ -25,7 +31,7 @@ Install Ubuntu (tested on Ubuntu 24.04)  if you haven't done so. Then:
    pyenv local blossom
    ```
 
-4. ###### Run the _whole thing_
+5. ###### Run the _whole thing_
 
    ```bash
    python start.py
